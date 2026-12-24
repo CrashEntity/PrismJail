@@ -1,0 +1,103 @@
+# PrismJail | Основной конфиг
+# Цвета: &#RRGGBB и обычные &-коды.
+
+storage:
+  # sqlite или mysql
+  type: sqlite
+  sqlite:
+    file: "jails.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "minecraft"
+    username: "root"
+    password: ""
+    use-ssl: false
+
+jail:
+  world: "world"
+  x: 0.5
+  y: 80.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+release:
+  world: "world"
+  x: 0.5
+  y: 80.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+settings:
+  actionbar-period-ticks: 20
+  allowed-commands:
+    - "/jailinfo"
+  prevent:
+    commands: true
+    block-break: true
+    block-place: true
+    pvp: true
+    damage: true
+    teleport: true
+    inventory-click: true
+    item-drop: true
+    item-pickup: true
+    interaction: true
+
+messages:
+  prefix: "&#FF0000[★] "
+  usage:
+    jail:
+      - ""
+      - "&#FF0000[★]&#FF6600 PrismJail &#8C8C8C» &#FFFFFFКоманда наказания:"
+      - "&#FF0000[★]&#FF6600 /jail <ник> <время> <причина> &#8C8C8C» &#FFFFFFпосадить онлайн-игрока"
+      - "&#FF0000[★]&#FF6600 Время: 30s, 60m, 24h, 7d &#8C8C8C» &#FFFFFFсекунды, минуты, часы, дни"
+      - "&#FF0000[★]&#FF6600 Пример: /jail Steve 60m Нарушение правил"
+      - ""
+    jailoffline:
+      - ""
+      - "&#FF0000[★]&#FF6600 PrismJail &#8C8C8C» &#FFFFFFОффлайн-наказание:"
+      - "&#FF0000[★]&#FF6600 /jailoffline <ник> <время> <причина> &#8C8C8C» &#FFFFFFпосадить оффлайн-игрока"
+      - "&#FF0000[★]&#FF6600 Время: 30s, 60m, 24h, 7d &#8C8C8C» &#FFFFFFсекунды, минуты, часы, дни"
+      - "&#FF0000[★]&#FF6600 Пример: /jailoffline Steve 24h Обход наказания"
+      - ""
+    unjail:
+      - ""
+      - "&#FF0000[★]&#FF6600 PrismJail &#8C8C8C» &#FFFFFFКоманда освобождения:"
+      - "&#FF0000[★]&#FF6600 /unjail <ник> &#8C8C8C» &#FFFFFFвыпустить игрока из джайла"
+      - "&#FF0000[★]&#FF6600 Пример: /unjail Steve"
+      - ""
+    prismjail:
+      - ""
+      - "&#FF0000[★]&#FF6600 PrismJail &#8C8C8C» &#FFFFFFАдмин-команды:"
+      - "&#FF0000[★]&#FF6600 /jail <ник> <время> <причина> &#8C8C8C» &#FFFFFFпосадить онлайн-игрока"
+      - "&#FF0000[★]&#FF6600 /jailoffline <ник> <время> <причина> &#8C8C8C» &#FFFFFFпосадить оффлайн-игрока"
+      - "&#FF0000[★]&#FF6600 /unjail <ник> &#8C8C8C» &#FFFFFFвыпустить игрока"
+      - "&#FF0000[★]&#FF6600 /prismjail list &#8C8C8C» &#FFFFFFоткрыть список наказаний"
+      - "&#FF0000[★]&#FF6600 /prismjail reload &#8C8C8C» &#FFFFFFперезагрузить конфиг"
+      - ""
+  no-permission: "{prefix}&#FF0000Недостаточно прав."
+  only-player: "{prefix}&#FF0000Команда доступна только игроку."
+  player-not-found: "{prefix}&#FF0000Игрок {player} не найден."
+  already-jailed: "{prefix}&#FF0000Игрок {player} уже находится в джайле."
+  not-jailed: "{prefix}&#FF0000Игрок {player} не находится в джайле."
+  invalid-time: "{prefix}&#FF0000Введите время в формате 30s, 60m, 24h или 7d."
+  invalid-location: "{prefix}&#FF0000Мир для телепортации не найден. Проверьте config.yml."
+  jailed-sender: "{prefix}&#00FF00Игрок {player} посажен в джайл на {time}. Причина: {reason}"
+  jailed-target: "{prefix}&#FF0000Вы посажены в джайл на {time}. Причина: {reason}"
+  unjailed-sender: "{prefix}&#00FF00Игрок {player} выпущен из джайла."
+  unjailed-target: "{prefix}&#00FF00Вы выпущены из джайла."
+  jailinfo:
+    - ""
+    - "&#FF0000[★]&#FF6600 PrismJail &#8C8C8C» &#FFFFFFИнформация о джайле:"
+    - "&#FF0000[★]&#FF6600 Осталось: &#FFFFFF{time}"
+    - "&#FF0000[★]&#FF6600 Причина: &#FFFFFF{reason}"
+    - ""
+  jailinfo-free: "{prefix}&#00FF00Вы не находитесь в джайле."
+  blocked-command: "{prefix}&#FF0000В джайле нельзя использовать эту команду."
+  blocked-action: "{prefix}&#FF0000Это действие запрещено в джайле."
+  released: "{prefix}&#00FF00Срок джайла истек. Вы свободны."
+  reload: "{prefix}&#00FF00PrismJail успешно перезагружен."
+  actionbar: "&#FF7000Джайл: &f{time}"

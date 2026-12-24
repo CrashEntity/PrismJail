@@ -1,0 +1,58 @@
+type: CHEST
+size: 54
+title: "Админ-панель джайла ({page}/{pages})"
+
+layout:
+  jail-slots: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]
+  previous-slot: 45
+  refresh-slot: 49
+  next-slot: 53
+
+items:
+  jail:
+    material: PLAYER_HEAD
+    actions:
+      - "[UNJAIL]"
+    name: "&#FF7000{player}"
+    lore:
+      - ""
+      - "&#FF0000[★]&#FF6600 UUID &#8C8C8C» &#FFFFFF{uuid}"
+      - "&#FF0000[★]&#FF6600 Осталось &#8C8C8C» &#FFFFFF{time_left}"
+      - "&#FF0000[★]&#FF6600 Причина &#8C8C8C» &#FFFFFF{reason}"
+      - ""
+      - "&#FF0000[★]&#FF6600 Кем посажен &#8C8C8C» &#FFFFFF{jailed_by}"
+      - "&#FF0000[★]&#FF6600 Когда посажен &#8C8C8C» &#FFFFFF{jailed_at}"
+      - "&#FF0000[★]&#FF6600 До &#8C8C8C» &#FFFFFF{expires_at}"
+      - ""
+      - " &#05FB00▶ &fЛКМ, чтобы выпустить"
+
+  empty:
+    slot: 22
+    material: BARRIER
+    name: "&#FF2222В джайле никого нет"
+    lore:
+      - ""
+      - " &7Активных наказаний пока нет."
+
+  filler:
+    slots: [46,47,48,50,51,52]
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    name: " "
+
+  previous:
+    material: GRAY_DYE
+    actions:
+      - "[PREVIOUS_PAGE]"
+    name: "&#00D8FF◀ Предыдущая страница"
+
+  refresh:
+    material: EMERALD
+    actions:
+      - "[REFRESH]"
+    name: "&#00D8FF↻ Обновить"
+
+  next:
+    material: LIME_DYE
+    actions:
+      - "[NEXT_PAGE]"
+    name: "&#00D8FFСледующая страница ▶"

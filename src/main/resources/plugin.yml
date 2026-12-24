@@ -1,0 +1,34 @@
+name: PrismJail
+version: 1.0
+main: dev.prismstudio.prismjail.PrismJail
+api-version: '1.16'
+description: Jail system for Minecraft 1.16.5-1.21.4
+authors:
+  - "https://t.me/PrismDeveloper"
+commands:
+  jail:
+    description: Jail online player
+  jailoffline:
+    description: Jail offline player by nickname
+  jailinfo:
+    description: Shows your jail time
+  unjail:
+    description: Release player from jail
+  prismjail:
+    aliases: [pjail]
+    description: PrismJail admin command
+permissions:
+  prismjail.admin:
+    default: op
+  prismjail.jail:
+    default: op
+  prismjail.jailoffline:
+    default: op
+  prismjail.unjail:
+    default: op
+  prismjail.reload:
+    default: op
+  prismjail.list:
+    default: op
+  prismjail.bypass:
+    default: false
